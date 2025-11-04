@@ -2,14 +2,40 @@ import React from "react";
 
 export default function SettingsPanel({ settings, onChange }) {
   return (
-    <div className="bg-white p-3 rounded shadow">
-      <h3 className="font-medium mb-2">Settings</h3>
-      <label className="block text-sm">
-        Tile Size: <input type="range" min="10" max="80" value={settings.tileSize} onChange={(e) => onChange({...settings, tileSize: Number(e.target.value)})} />
-      </label>
-      <label className="block text-sm mt-2">
-        Blend: <input type="range" min="0" max="100" value={settings.blendStrength} onChange={(e) => onChange({...settings, blendStrength: Number(e.target.value)})} />
-      </label>
+    <div className="p-4 bg-white rounded shadow space-y-4">
+      <h3 className="font-semibold text-sm text-gray-700">Settings</h3>
+
+      <div>
+        <label className="text-xs block text-gray-500 mb-1">
+          Tile Size: <span className="font-medium">{settings.tileSize}</span>
+        </label>
+        <input
+          type="range"
+          min="5"
+          max="100"
+          value={settings.tileSize}
+          onChange={(e) =>
+            onChange({ ...settings, tileSize: parseInt(e.target.value) })
+          }
+          className="w-full"
+        />
+      </div>
+
+      <div>
+        <label className="text-xs block text-gray-500 mb-1">
+          Blend: <span className="font-medium">{settings.blendStrength}%</span>
+        </label>
+        <input
+          type="range"
+          min="0"
+          max="100"
+          value={settings.blendStrength}
+          onChange={(e) =>
+            onChange({ ...settings, blendStrength: parseInt(e.target.value) })
+          }
+          className="w-full"
+        />
+      </div>
     </div>
   );
 }

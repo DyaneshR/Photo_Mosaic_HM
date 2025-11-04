@@ -28,6 +28,11 @@ export default function App() {
   // placeholder generate (we'll keep mosaic util minimal)
 
 const handleGenerate = async () => {
+  if (!targetImage || memoryImages.length === 0) {
+    setStatusMessage("⚠️ Please upload both memory and target images first.");
+    return;
+  }
+
   const result = await generateMosaic({
     targetImage,
     memoryImages,
@@ -38,6 +43,7 @@ const handleGenerate = async () => {
   });
   if (result) setMosaicResult(result);
 };
+
 
 
   return (
